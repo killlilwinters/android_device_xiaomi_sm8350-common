@@ -16,6 +16,9 @@
 cc_library_static {
     name: "libcameraservice_extension.xiaomi_sm8350",
     srcs: ["CameraProviderExtension.cpp"],
+    shared_libs: [
+        "liblog",
+    ],
     include_dirs: [
         "frameworks/av/services/camera/libcameraservice/common",
     ],
