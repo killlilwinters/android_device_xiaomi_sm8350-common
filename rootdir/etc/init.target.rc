@@ -33,6 +33,13 @@ import /vendor/etc/init/hw/init.mi_thermald.rc
 import /vendor/etc/init/hw/init.batterysecret.rc
 
 on early-init
+    # Adreno libgsl reads per-process GPU context priority overrides from this
+    # file (format: "<process name> <0=high|1=medium|2=low>"). AOSP SystemUI
+    # only requests a high-priority GPU context when SurfaceFlinger's context
+    # is realtime. GPUs that support realtime priority (e.g. on Google Pixel
+    # phones) get this automatically; Adreno does not, so SystemUI would stay
+    # at medium priority alongside every app. Give it high priority here.
+    export ADRENO_PRIORITY_FILENAME /vendor/etc/adreno_priority.txt
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/vendor_modprobe.sh
     wait /sys/devices/soc0/soc_id
 
